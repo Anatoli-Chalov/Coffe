@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Кофейня "Coffee House"</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff5e6;  /* бежевый фон */
+        }
+        .header {
+            background: #6b9c7a;  /* светло-зеленый (светлее) */
+            color: #ffb6c1;  /* розовый */
+            text-align: center;
+            padding: 40px;
+            border-bottom: 5px solid #ffb6c1;
+        }
+        .header h1 {
+            font-size: 48px;
+            margin: 0;
+            letter-spacing: 3px;
+        }
+        .header p {
+            font-size: 20px;
+            margin: 10px 0 0;
+            color: #ffe4e1;
+        }
+        .menu-nav {
+            background: #7dae8c;  /* светло-зеленый (еще светлее) */
+            text-align: center;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .menu-nav a {
+            color: #fff5e6;
+            margin: 20px;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .menu-nav a:hover {
+            background: #ffb6c1;
+            color: #6b9c7a;
+            border-radius: 30px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+            background: #fffaf2;
+        }
+        .block {
+            margin: 40px 0;
+            padding: 20px;
+        }
+        .advantages {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .advantage {
+            background: #ffb6c1;
+            color: #6b9c7a;
+            padding: 20px;
+            width: 150px;
+            text-align: center;
+            border-radius: 15px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .advantage:hover {
+            transform: translateY(-5px);
+            background: #ffc0cb;
+        }
+        .team {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .member {
+            background: #ffe4e1;
+            color: #6b9c7a;
+            padding: 20px;
+            width: 180px;
+            text-align: center;
+            border-radius: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .member:hover {
+            background: #ffb6c1;
+            transform: scale(1.02);
+        }
+        .steps {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .step {
+            background: #6b9c7a;
+            color: #ffb6c1;
+            padding: 20px;
+            width: 150px;
+            text-align: center;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        .form input, .form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #ffb6c1;
+            border-radius: 8px;
+            background: #fffaf2;
+            box-sizing: border-box;
+        }
+        .form button {
+            background: #6b9c7a;
+            color: #ffb6c1;
+            padding: 15px;
+            border: none;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .form button:hover {
+            background: #7dae8c;
+            color: #fff5e6;
+        }
+        .map {
+            text-align: center;
+        }
+        .footer {
+            background: #6b9c7a;
+            color: #ffb6c1;
+            text-align: center;
+            padding: 40px;
+        }
+        .social a {
+            color: #ffb6c1;
+            margin: 10px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .social a:hover {
+            color: #fff5e6;
+        }
+        hr {
+            border: 2px solid #ffb6c1;
+            margin: 40px 0;
+        }
+        .myblock {
+            background: #ffb6c1;
+            color: #6b9c7a;
+            padding: 40px;
+            text-align: center;
+            border-radius: 20px;
+            font-size: 20px;
+        }
+        .contacts-info {
+            background: #ffe4e1;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+            color: #6b9c7a;
+        }
+        .menu-list {
+            background: #fffaf2;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #ffb6c1;
+        }
+        .menu-list h3 {
+            color: #6b9c7a;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .menu-list ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .menu-list li {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+        .menu-list a {
+            color: #6b9c7a;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            background: #ffe4e1;
+            border-radius: 10px;
+            transition: 0.3s;
+            gap: 15px;
+            border-left: 5px solid #ffb6c1;
+        }
+        .menu-list a:hover {
+            background: #ffb6c1;
+            color: #6b9c7a;
+            transform: translateX(5px);
+        }
+        .menu-list img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .shop-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: #6b9c7a;
+            color: #ffb6c1;
+            border-radius: 15px;
+        }
+        .shop-info h1 {
+            color: #ffb6c1;
+            font-size: 36px;
+        }
+        h2 {
+            color: #6b9c7a;
+            font-size: 32px;
+            text-align: center;
+        }
+        .gallery {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .gallery img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid #ffb6c1;
+        }
+        .gallery img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header" id="main">
+        <h1>☕ COFFEE HOUSE ☕</h1>
+        <p>Лучший кофе в городе</p>
+    </div>
+
+    <div class="menu-nav">
+        <a href="#main">Главная</a>
+        <a href="#menu">Меню</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#team">Команда</a>
+        <a href="#contacts">Контакты</a>
+    </div>
+
+    <div class="container">
+
+        <div class="block">
+            <h2>Почему мы?</h2>
+            <div class="advantages">
+                <div class="advantage">☕ Свежая обжарка</div>
+                <div class="advantage">🥐 Домашняя выпечка</div>
+                <div class="advantage">📶 Бесплатный Wi-Fi</div>
+                <div class="advantage">🎵 Живая музыка</div>
+                <div class="advantage">🚚 Доставка 30 мин</div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="block" id="menu">
+            <div class="shop-info">
+                <h1>☕ КОФЕЙНЯ COFFEE HOUSE ☕</h1>
+                <p style="font-size: 20px;">"Кофе — это маленькое удовольствие, которое можно купить"</p>
+            </div>
+            
+            <div class="menu-list">
+                <h3>НАШЕ МЕНЮ</h3>
+                <ul>
+                    <li><a href="espresso.html" target="_blank"><img src="espresso.jpg" onerror="this.src='https://fakeimg.pl/50x50/ffb6c1/6b9c7a?text=☕'">Эспрессо — 150₽</a></li>
+                    <li><a href="cappuccino.html" target="_blank"><img src="cappuccino.jpg" onerror="this.src='https://fakeimg.pl/50x50/ffb6c1/6b9c7a?text=☕'">Капучино — 220₽</a></li>
+                    <li><a href="latte.html" target="_blank"><img src="latte.jpg" onerror="this.src='https://fakeimg.pl/50x50/ffb6c1/6b9c7a?text=☕'">Латте — 250₽</a></li>
+                    <li><a href="americano.html" target="_blank"><img src="americano.jpg" onerror="this.src='https://fakeimg.pl/50x50/ffb6c1/6b9c7a?text=☕'">Американо — 180₽</a></li>
+                    <li><a href="croissant.html" target="_blank"><img src="croissant.jpg" onerror="this.src='https://fakeimg.pl/50x50/ffb6c1/6b9c7a?text=🥐'">Круассан — 120₽</a></li>
+                    <li><a href="cheesecake.html" target="_blank"><img src="cheesecake.jpg" onerror="this.src='https://fakeimg.pl/50x50/ffb6c1/6b9c7a?text=🍰'">Чизкейк — 190₽</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <hr id="gallery">
+        <div class="block">
+            <h2>📸 Наша галерея</h2>
+            <div class="gallery">
+                <img src="gal1.jpg" alt="Фото кофейни 1">
+                <img src="gal2.jpg" alt="Фото кофейни 2">
+                <img src="gal3.jpg" alt="Фото кофейни 3">
+            </div>
+            <p style="text-align: center; margin-top: 15px; color: #6b9c7a;">Атмосфера нашей кофейни ☕</p>
+        </div>
+
+        <hr>
+
+        <div class="block">
+            <h2>Этапы заказа</h2>
+            <div class="steps">
+                <div class="step">1. Выбор напитка</div>
+                <div class="step">2. Оформление</div>
+                <div class="step">3. Оплата</div>
+                <div class="step">4. Приготовление</div>
+                <div class="step">5. Наслаждение ☕</div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="block" id="team">
+            <h2>Наша команда</h2>
+            <div class="team">
+                <div class="member">👨‍🍳 Александр<br>Шеф-бариста</div>
+                <div class="member">👩‍🍳 Елена<br>Бариста</div>
+                <div class="member">👨‍🍳 Дмитрий<br>Кондитер</div>
+                <div class="member">👩‍🍳 Анна<br>Менеджер</div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="block">
+            <h2>Заказать столик</h2>
+            <div class="form">
+                <form onsubmit="alert('Спасибо! Ваш столик забронирован, ждем вас ☕'); return false;">
+                    <input type="text" placeholder="Ваше имя" required><br>
+                    <input type="tel" placeholder="Телефон" required><br>
+                    <input type="number" placeholder="Количество гостей" required><br>
+                    <input type="datetime-local" required><br>
+                    <textarea rows="3" placeholder="Пожелания"></textarea><br>
+                    <button type="submit">Забронировать</button>
+                </form>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="block" id="contacts">
+            <h2>Контакты</h2>
+            <div class="map">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=40.110,44.617&z=16" width="100%" height="300"></iframe>
+                <p><b>Адрес:</b> г. Майкоп, ул. Заводская, 266</p>
+            </div>
+            <div class="contacts-info">
+                <p><b>📞 Телефон:</b> +7 (928) 467-82-36</p>
+                <p><b>📧 Email:</b> spisivcevavarvara9@gmail.com</p>
+                <p><b>⏰ Режим работы:</b> Ежедневно 08:00 — 22:00</p>
+            </div>
+        </div>
+
+        <div class="myblock">
+            <h2>☕ SPECIAL OFFER ☕</h2>
+            <p>Zero-блок (мой код)</p>
+            <p>Каждое утро с 8:00 до 10:00 — скидка 20% на все напитки!</p>
+            <p>Акция действует: <span id="time"></span></p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <h3>COFFEE HOUSE ☕</h3>
+        <p>Лучший кофе в городе</p>
+        <div class="social">
+            <a href="https://vk.com" target="_blank">ВКонтакте</a>
+            <a href="https://telegram.org" target="_blank">Telegram</a>
+            <a href="https://wa.me/79284678236" target="_blank">WhatsApp</a>
+        </div>
+        <p>© 2026 Coffee House. Все права защищены.</p>
+    </div>
+
+    <script>
+        function showTime() {
+            let d = new Date();
+            document.getElementById('time').innerHTML = d.getHours() + ':' + d.getMinutes() + ':' + d.getSeconds();
+        }
+        showTime();
+        setInterval(showTime, 1000);
+    </script>
+
+</body>
+</html>
