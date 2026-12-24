@@ -47,6 +47,14 @@
             color: #6b9c7a;
             border-radius: 30px;
         }
+        .user-name {
+            color: #fff5e6;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        .menu-nav a {
+            display: inline-block;
+        }
         .container {
             max-width: 1100px;
             margin: auto;
@@ -274,6 +282,14 @@
         <a href="#gallery">Галерея</a>
         <a href="#team">Команда</a>
         <a href="#contacts">Контакты</a>
+        <span id="guestLinks">
+            <a href="login.html">Вход</a>
+            <a href="register.html">Регистрация</a>
+        </span>
+        <span id="userLinks" hidden>
+            <span id="userName" class="user-name"></span>
+            <a href="#" id="logout">Выйти</a>
+        </span>
     </div>
 
     <div class="container">
@@ -405,6 +421,8 @@
         showTime();
         setInterval(showTime, 1000);
     </script>
+
+    <script src="auth.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Вход — Coffee House</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="card">
+        <a class="back" href="index.html">← На главную</a>
+        <h1>☕ Вход</h1>
+        <form id="loginForm">
+            <label for="email">Email</label>
+            <input type="email" id="email" required autocomplete="email">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" required autocomplete="current-password">
+            <button type="submit">Войти</button>
+        </form>
+        <p id="message" role="alert"></p>
+        <p class="alt">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+    </div>
+    <script src="auth.js"></script>
+</body>
+</html>
